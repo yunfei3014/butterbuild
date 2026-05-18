@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# butterbuild-builder-profile — LEGACY SHIM.
+#
+# Superseded by bin/butterbuild-developer-profile. This binary now delegates to
+# `butterbuild-developer-profile --read` to keep /office-hours working during the
+# transition. When all call sites have been updated, this file can be removed.
+#
+# The migration from ~/.butterbuild/builder-profile.jsonl to the unified
+# ~/.butterbuild/developer-profile.json happens automatically on first read —
+# see bin/butterbuild-developer-profile --migrate for details.
+set -euo pipefail
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+exec "$SCRIPT_DIR/butterbuild-developer-profile" --read "$@"
